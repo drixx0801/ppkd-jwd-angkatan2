@@ -19,32 +19,75 @@ if($nilai >=75){
     echo "Maaf, Anda tidak lulus";
 }
 
+    $Hari = "kamis";
+    switch ($Hari) {
+        case "senin":
+        echo "Hari ini adalah hari senin";
+        break;
+        case "selasa":
+        echo "Hari ini adalah hari selasa";
+        break;
+     default;
+     echo  "Hari ini bukan hari senin atau selasa";
+        break;
+    }
+    
+    function cekUmur($umur)
+    {
+        return ($umur >= 17) ? "Sudah memiliki KTP" : "Belum memmiliki KTP";
+    }
 
+    function namaKelas($Kelas){
+        switch ($Kelas) {
+            case "A":
+                return "Desain Grafis";
+                break;
+            case "B":
+                return "Junior Web Developer";
+                break;
+            case "C":
+                return "Cyber Security";
+                break;
+            case "D":
+                return "Bahasa inggris";
+                break;    
+            case "E":
+                return "Bahasa inggris";
+                break;
+            default:
+            return "Jurusan/Kelas tidak terdaftar";
+        }
+    }
 $peserta = [
     [
         'nama' => 'Reza ibrahim',
         'umur' => 25,
         'tinggi'=> 100.2,
+        'Kelas' => A,
     ],
     [
         'nama' => 'budi',
         'umur' =>  35,
         'tinggi'=> 175.5,
+        'kelas' => B,
     ],
     [
         'nama' => 'nando',
         'umur' => 25,
         'tinggi'=> 100.2,
+        'kelas' => C,
     ],
     [
         'nama' => 'pandu',
         'umur' =>  35,
         'tinggi'=> 175.5,
+        'kelas' => D,
     ],
     [
         'nama' => 'faiz',
         'umur' => 25,
         'tinggi'=> 100.2,
+        'kelas' => E,
     ],
 ];
 ?>
@@ -88,6 +131,7 @@ $peserta = [
                 <th>Umur</th>
                 <th>Tinggi</th>
                 <th>keterangan</th>
+                <th>Kelas</th>
             </tr>
         </thead>
         <tbody>
@@ -98,6 +142,14 @@ $peserta = [
                 <td><?= $p['umur']  ?></td>
                 <td><?= $p['tinggi']  ?></td>
                 <td>
+                    <?php
+                    echo cekUmur($p['umur']); ?>
+                </td>
+                <td?>
+                    <?php echo namaKelas($p['Kelas']); ?>
+                </td>
+                <td>
+
                     <?php if ($p['umur'] >= 17): ?>
                         Sudah memiliki KTP
                     <?php else: ?>
